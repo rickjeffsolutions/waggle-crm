@@ -1,0 +1,98 @@
+# waggle-crm .gitignore
+# started this file at like 11pm, it is now clearly not 11pm anymore
+
+# --- python nonsense ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# venv — Kenji you keep committing your venv PLEASE
+venv/
+.venv/
+env/
+ENV/
+
+# --- torch cache. DO NOT LET THIS IN. ---
+# this folder is 14.2GB as of last tuesday and i am not joking
+# no idea how it got there. something Priya ran in a notebook. JIRA-3301
+.cache/torch/
+torch_cache/
+~/.cache/huggingface/
+*.pt
+*.pth
+# por favor no más
+
+# --- secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+# TODO: move the prod stripe key out of config.py, been meaning to do this since march
+
+# --- hive snapshot dumps ---
+# these get HUGE and have no business being in git
+# "but it's just one dump" no it is never just one dump — CR-2291
+hive_snapshots/
+*.hsnap
+*.hive_dump
+dump_*.json
+local_snapshots/
+snapshot_cache/
+
+# --- node / frontend (the dashboard thing Yusuf started) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+dist/
+.next/
+
+# --- database local stuff ---
+*.sqlite
+*.sqlite3
+*.db
+# dev postgres dumps, not for version control
+pg_dump_*.sql
+local_db_backup/
+
+# --- IDE garbage ---
+.vscode/
+# actually keep the vscode settings, nvm
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+logs/
+*.log
+celery_beat_schedule
+
+# --- pytest ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- misc stuff i keep generating by accident ---
+*.tmp
+*.bak
+scratch/
+# 不是所有的草稿都需要进版本库
+sandbox/
+experiments/

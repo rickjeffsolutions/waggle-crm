@@ -1,0 +1,74 @@
+{
+  "name": "waggle-crm-scripts",
+  "version": "2.3.1",
+  "description": "invoice gen + liability waiver utils for WaggleCRM ops — DO NOT publish this lol",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "gen:invoice": "node scripts/invoice-generator.js",
+    "gen:waiver": "node scripts/waiver-builder.js",
+    "gen:batch": "node scripts/batch-runner.js",
+    "pdf:sign": "node scripts/sign-and-stamp.js",
+    "validate": "node scripts/validate-templates.js",
+    "dev": "nodemon scripts/invoice-generator.js",
+    "test": "jest --testPathPattern=scripts/"
+  },
+  "dependencies": {
+    "pdfkit": "^0.13.0",
+    "puppeteer": "^21.3.8",
+    "handlebars": "^4.7.8",
+    "moment": "^2.29.4",
+    "lodash": "^4.17.21",
+    "axios": "^1.5.1",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.3.1",
+    "nodemailer": "^6.9.5",
+    "stripe": "^13.6.0",
+    "qrcode": "^1.5.3",
+    "sharp": "^0.32.5",
+    "jszip": "^3.10.1",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "jest": "^29.6.4",
+    "nodemon": "^3.0.1",
+    "eslint": "^8.49.0",
+    "prettier": "^3.0.3"
+  },
+  "config": {
+    "stripe_key": "stripe_key_live_4qYdfTvMw8z2NkpKBx9R00bPxRfiCYaa3mZ",
+    "sendgrid_key": "sendgrid_key_SG7x2Kp9mNqR4tW8yB3nJ6vL0dF5hA2cE",
+    "waggle_api_base": "https://api.wagglecrm.io/v2",
+    "invoice_prefix": "WGL",
+    "waiver_version": "v4.1",
+    "pdf_dpi": 144
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "./coverage",
+    "collectCoverageFrom": [
+      "scripts/**/*.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Logan <logan@fastauctionaccess.com>",
+  "contributors": [
+    "Priya Nath <priya@wagglecrm.io>",
+    "Dmitri Volkov <d.volkov@wagglecrm.io>"
+  ],
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/waggle-crm/waggle-crm-scripts.git"
+  },
+  "keywords": [
+    "beekeeping",
+    "crm",
+    "invoices",
+    "waivers",
+    "hive-logistics"
+  ]
+}
